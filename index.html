@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love 💖</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffb3c6 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 75, 110, 0.2);
+            backdrop-filter: blur(5px);
+            max-width: 90%;
+            width: 400px;
+        }
+
+        h1 {
+            color: #ff4b6e;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #4a4a4a;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .heart-btn {
+            background-color: #ff4b6e;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 75, 110, 0.4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .heart-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 75, 110, 0.6);
+            background-color: #ff3357;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: #ff758f;
+            font-size: 20px;
+            animation: float 4s linear infinite;
+            bottom: -20px;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>မင်းအတွက် အချစ်နတ်ဆိုးလေးရဲ့ လက်ဆောင် 💝</h1>
+        <p>မင်းအတွက် ငါ့ရဲ့ရင်ခုန်သံတွေကို နားဆင်‌ပေးပါဦး...</p>
+        
+        <a href="https://www.image2url.com/r2/default/videos/1781885318546-05cca64d-cacd-4011-b089-ad32d61bd244.mp4" class="heart-btn" target="_blank">
+            ဤနေရာကိုနှိပ်ပါ 💖
+        </a>
+    </div>
+
+    <script>
+        // Background မှာ နှလုံးသားလေးတွေ ပျံတက်နေအောင်လုပ်ပေးမယ့် Script
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
